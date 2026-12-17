@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "스냅핀 - 부분 캡처 오버레이",
+  "version": "1.2.0",
+  "description": "화면 일부를 캡처해 페이지 위에 띄워 둡니다.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "영역 캡처 (Alt+Shift+S)"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      }
+    }
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
+}
